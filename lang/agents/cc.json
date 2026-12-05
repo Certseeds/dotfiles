@@ -15,6 +15,7 @@
     "CLAUDE_CODE_SUBAGENT_MODEL": "deepseek/deepseek-v4.1-flash[1m]",
     "SECURITY_REVIEW_MODEL": "deepseek/deepseek-v4.1-flash[1m]",
     "CLAUDE_CODE_ATTRIBUTION_HEADER": "0",
+    "CLAUDE_CODE_AUTO_MODE_SERVER": "0",
     "CLAUDE_CODE_AUTO_UPDATE": "false",
     "CLAUDE_CODE_ALWAYS_ENABLE_EFFORT": "1",
     "CLAUDE_CODE_DISABLE_ARTIFACT": "1",
