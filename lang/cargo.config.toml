@@ -4,11 +4,10 @@ email = "Certseeds <51754303+Certseeds@users.noreply.github.com>" # email addres
 vcs = "git"              # VCS to use ('git', 'hg', 'pijul', 'fossil', 'none')
 
 [source.crates-io]
-registry = "https://github.com/rust-lang/crates.io-index"
-
 replace-with = 'tuna'
+
 [source.tuna]
-registry = "https://mirrors.tuna.tsinghua.edu.cn/git/crates.io-index.git"
+registry = "sparse+https://mirrors.tuna.tsinghua.edu.cn/crates.io-index/"
 
 #replace-with = 'ustc'
 #[source.ustc]
