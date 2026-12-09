@@ -46,7 +46,6 @@ $script = {
         "pandoc",
         "pdf-xchange-editor",
         "pnpm",
-        "poetry",
         "posh-git",
         "potplayer",
         "PSReadLine",

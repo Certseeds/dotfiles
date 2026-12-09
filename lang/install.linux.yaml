@@ -8,8 +8,6 @@
     - ~/.vim/swapdir
     - ~/.vim/undodir
     - ~/.gnupg
-    - ~/.config/pypoetry
-    - ~/.config/pdm
     - ~/.config/uv
     - ~/.config/pnpm
     - ~/.claude
@@ -40,12 +38,6 @@
       relink: true
     ~/.gnupg/gpg-agent.conf:
       path: gpg.agent.conf
-      relink: true
-    ~/.config/pypoetry/config.toml:
-      path: poetry.config.toml
-      relink: true
-    ~/.config/pdm/config.toml:
-      path: pdm.config.toml
       relink: true
     ~/.config/uv/uv.toml:
       path: uv.toml
