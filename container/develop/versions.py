@@ -90,14 +90,22 @@ def fetch_jdk_lts() -> tuple[int, str]:
     listing_url = f"{ADOPTIUM_MIRROR}/{major}/jdk/x64/linux/"
     listing = urlopen(listing_url).read().decode()
 
-    pattern = re.compile(rf'OpenJDK{major}U-jdk_x64_linux_hotspot_(\d+\.\d+\.\d+_\d+)\.tar\.gz')
+    # Adoptium filenames use either three-part (25.0.5_8) or four-part
+    # (25.0.5.1_2) versions, so accept an optional fourth component.
+    pattern = re.compile(
+        rf'OpenJDK{major}U-jdk_x64_linux_hotspot_(\d+\.\d+\.\d+(?:\.\d+)?_\d+)\.tar\.gz'
+    )
     versions = pattern.findall(listing)
 
     if not versions:
         sys.exit(f"No JDK {major} releases found at {listing_url}")
 
     def _version_key(v: str) -> tuple[int, ...]:
-        return tuple(map(int, re.split(r"[._]", v)))
+        # Compare the semantic version first (padded to four components), then
+        # the build number, so 25.0.5.1_2 sorts above 25.0.5_8.
+        version, build = v.split("_")
+        parts = (list(map(int, version.split("."))) + [0, 0])[:4]
+        return tuple(parts) + (int(build),)
 
     return major, max(versions, key=_version_key)
 
