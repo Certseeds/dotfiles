@@ -1,4 +1,4 @@
-FROM ubuntu:26.04
+FROM ubuntu:27.04
 
 ENV USERNAME="nanoseeds"
 
@@ -20,6 +20,8 @@ RUN export DEBIAN_FRONTEND=noninteractive \
       --no-install-recommends \
   && yes | apt-get install ca-certificates \
       --no-install-recommends \
+  && yes | apt-get install libatomic1 \
+       --no-install-recommends \
   && rm -rf /var/lib/apt/lists/* \
   && locale-gen zh_CN.UTF-8
 
