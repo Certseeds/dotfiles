@@ -15,6 +15,16 @@ GOLANG_MIRROR = "https://mirrors.aliyun.com/golang"
 SCRIPT_DIR = Path(__file__).resolve().parent
 
 
+def write_version_file(name: str, content: str) -> None:
+    """Write a version file with LF line endings.
+
+    The build script runs under WSL: a CR from a CRLF file would end up in the
+    build args and make curl reject the download URLs.
+    """
+    with (SCRIPT_DIR / name).open("w", encoding="utf-8", newline="\n") as f:
+        f.write(content)
+
+
 def fetch_python_version() -> tuple[str, str, str]:
     """
     Return (version, build_date, binary_type).
@@ -137,12 +147,15 @@ def main() -> None:
     maven_ver = fetch_maven_version()
     go_ver = fetch_golang_version()
 
-    (SCRIPT_DIR / "python.version").write_text(f"PYTHON_BUILD_DATE={py_date}\nPYTHON_VERSION={py_ver}\nPYTHON_BINARY_TYPE={py_type}\n")
-    (SCRIPT_DIR / "nodejs-lts.version").write_text(f"NODE_VERSION={node_ver}\n")
-    (SCRIPT_DIR / "pnpm.version").write_text(f"PNPM_VERSION={pnpm_ver}\n")
-    (SCRIPT_DIR / "jdk-lts.version").write_text(f"JDK_MAJOR={jdk_major}\nJDK_VERSION={jdk_ver}\n")
-    (SCRIPT_DIR / "maven.version").write_text(f"MAVEN_VERSION={maven_ver}\n")
-    (SCRIPT_DIR / "golang.version").write_text(f"GO_VERSION={go_ver}\n")
+    write_version_file(
+        "python.version",
+        f"PYTHON_BUILD_DATE={py_date}\nPYTHON_VERSION={py_ver}\nPYTHON_BINARY_TYPE={py_type}\n",
+    )
+    write_version_file("nodejs-lts.version", f"NODE_VERSION={node_ver}\n")
+    write_version_file("pnpm.version", f"PNPM_VERSION={pnpm_ver}\n")
+    write_version_file("jdk-lts.version", f"JDK_MAJOR={jdk_major}\nJDK_VERSION={jdk_ver}\n")
+    write_version_file("maven.version", f"MAVEN_VERSION={maven_ver}\n")
+    write_version_file("golang.version", f"GO_VERSION={go_ver}\n")
 
     print(f"Python: {py_ver} (build {py_date}, {py_type})")
     print(f"Node LTS: {node_ver}")

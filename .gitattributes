@@ -8,3 +8,4 @@
 
 *.sh eol=lf
 *.ps1 eol=crlf
+*.version eol=lf
